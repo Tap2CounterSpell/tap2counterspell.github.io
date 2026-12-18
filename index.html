@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Grayson Saph’s portfolio of Windows applications, software testing, API integrations and game development projects in Knoxville, Tennessee.">
+<title>Grayson Saph • Software development & QA</title>
+<link rel="stylesheet" href="site.css"><script src="demo.js" defer></script></head>
+<body><a class="skip" href="#work">Skip to work</a>
+<header><nav><a href="#home" class="brand" aria-label="Grayson Saph home">GS<span>.</span></a><a href="#work">Projects</a><a href="#games">Games</a><a href="#contact">Contact</a><a class="pdf" href="Grayson_Saph_Resume.pdf" download>Résumé ↓</a></nav></header>
+<main id="home">
+<div class="hero"><div><small>Knoxville, TN &nbsp; / &nbsp; Software &amp; QA</small>
+<h1>Grayson Saph<span>.</span></h1>
+<p class="lead">I build software for teams and test what happens when something goes wrong.</p>
+<p>At HEP, I moved from service coordination into programming. I’ve built Windows applications, investigated call routing errors, and tested payroll workflows. I’m interested in software development, QA, and game production.</p>
+<div class="actions"><a class="cta" href="#work">Explore projects ↓</a><a href="https://github.com/Tap2CounterSpell">GitHub ↗</a></div></div>
+<svg viewBox="0 0 450 380" aria-hidden="true" class="art">
+<defs><pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#334346"/></pattern>
+<linearGradient id="g" x2="0.9" y2="0.6"><stop stop-color="#bcffdb"/><stop offset="1" stop-color="#52d5be"/></linearGradient>
+<path id="tile" d="M50 122 226 32 400 122 224 212Z"/></defs>
+<rect width="450" height="380" fill="url(#dots)"/>
+<g stroke="#65bfae" stroke-width="1.4" stroke-linejoin="round">
+<use href="#tile" y="126" fill="#153837"/><use href="#tile" y="111" fill="#102826"/>
+<path d="M50 122V248 M224 212V338 M400 122V248 M226 32V155" stroke-dasharray="4 5"/>
+<use href="#tile" y="65" fill="#1c5550"/><use href="#tile" y="56" fill="#112f30"/>
+<use href="#tile" y="11" fill="#247569"/><use href="#tile" fill="url(#g)" stroke="#c8ffeb"/>
+</g>
+<g fill="none" stroke="#123934" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M198 95 137 106 160 132 M286 110 311 137 252 147 M276 88 173 155"/></g>
+<path d="M265 227 285 217 M295 212 337 190 M264 283 333 248" stroke="#8af2cc" stroke-width="4"/>
+</svg></div>
+<section id="work"><small>01 / Selected work</small><h2>Software projects</h2>
+<article><div class="tags">C# · .NET 8 · ASP.NET Core · WebView2</div>
+<h3>Validating NFC links before printing</h3>
+<div class="cols"><div><p>The graphics team needed a way to pair each card’s artwork with the right link. I designed a Windows application and used Claude Code to implement it as an alternative to a $1,000 software package.</p>
+<p>When the first version failed to encode a card, I built a diagnostic screen to test each step. The app now reads the link back and compares it with the intended URL. A mismatch rejects the card before it uses any ribbon.</p>
+<details><summary>Architecture and testing</summary><p>WebView2 hosts the interface. A local ASP.NET Core API passes jobs to a C# library that handles encoding, verification, and rendering. The library communicates with the encoder over a serial connection and controls printing through the Evolis SDK.</p><p>I checked physical cards and repeated the setup on a second PC using my installation guide. The project includes xUnit tests for URL encoding, failure handling, and layout.</p></details></div>
+<div class="demo"><small>Interactive demo / Simulated</small><h4>Test a card</h4><p>Expected link <code>example.org/a</code></p>
+<label for="read">Simulated read-back</label><select id="read"><option value="good">example.org/a</option><option value="bad">example.org/b</option><option value="empty">No response</option></select>
+<button id="check">Verify link</button>
+<output id="result" aria-live="polite">Choose a result and run the check.</output></div></div></article>
+<article><div class="tags">REST API · Filtering · Workflow analysis</div><h3>Finding patterns in misrouted calls</h3>
+<div class="cols"><div><p>I connected a review tool to the Retell AI API so we could hear a call and see where it went. The first version grouped every call together. I added filters to compare similar calls, measure recurring transfer errors, and decide which routing problem to fix first.</p>
+<details><summary>How the analysis works</summary><p>Group calls by the team the caller needed. Compare that team with the actual destination and divide mismatches by total calls in the group. A reviewer can then listen to the failed transfers to investigate why they happened.</p></details></div>
+<div class="demo"><small>Interactive demo / Sample data</small><h4>Review transfers</h4><label for="team">Intended team</label><select id="team"><option>All teams</option><option>Scheduling</option><option>Billing</option><option>Service</option></select><output id="calls" aria-live="polite"></output><progress id="bar" max="1" aria-label="Fraction of misrouted calls"></progress></div></div></article>
+<div class="pair"><article><div class="tags">Manual QA · Defect reporting</div><h3>Checking GPS records for payroll</h3><p>I tested a technician GPS audit app before release. I reported issues, recommended changes, and retested the affected workflows. The records supported payroll review, so an error could affect how a technician’s work was recorded.</p><details><summary>Example test design</summary><p>With synthetic records, enter a shift with a missing end time. Check whether the app flags the incomplete record. After entering the correct time, verify that the record appears once and the warning clears. This illustrates my approach without exposing employee data.</p></details></article>
+<article><div class="tags">Automation · Reporting</div><h3>From QR scans to weekly reports</h3><p>Customers could scan QR codes on service vans to visit HEP’s website. I used Claude Code to build a web app that recorded when and where scans happened and compiled weekly activity reports.</p><details><summary>Data flow</summary><p>A scan opens the landing page. The app records the event and uses those records to generate the weekly report. The report measures scan activity. An individual can scan more than once.</p></details></article></div></section>
+<section id="games"><small>02 / Game development</small><h2>Roblox Studio experiments</h2>
+<div class="pair"><div><h3>Creature Ranch</h3><p>In this personal project, I explored how players navigate an upgrade tree. One question I’m interested in is how to make the next unlock clear without overwhelming a new player.</p></div>
+<div><h3>Game studio tycoon</h3><p>I prototyped a QA room with an interactive workbench and a “Review QA” prompt. My testing focus is how players discover the interaction and how controls translate between mouse and touch.</p></div></div></section>
+<section id="contact"><small>03 / Contact</small><h2>Let’s work together.</h2><p>I’m based in Knoxville and open to remote opportunities. The best place to reach me is LinkedIn.</p><div class="actions"><a class="cta" href="https://www.linkedin.com/in/grayson-saph-932688283/">Connect on LinkedIn ↗</a><a href="Grayson_Saph_Resume.pdf" download>Download résumé ↓</a></div></section>
+</main><footer>Grayson Saph &nbsp; / &nbsp; Knoxville, Tennessee <a href="#home">Back to top ↑</a></footer></body></html>
